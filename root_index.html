@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="Estimate your Nigeria import landing cost, per-item profit and margin before placing an order.">
+  <title>Nigeria Import Landing Cost Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Landing Cost Calculator home">
+      <span class="brand-mark" aria-hidden="true">₦</span>
+      <span>LANDING<span class="brand-accent">COST</span></span>
+    </a>
+    <span class="header-note">MADE FOR NIGERIAN IMPORTERS</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> PLAN BEFORE YOU IMPORT</p>
+      <h1 id="page-title">Know your real<br><span class="title-accent">cost per item.</span></h1>
+      <p class="intro-copy">Estimate what your order will truly cost to land in Nigeria, then see the profit before you commit.</p>
+    </section>
+
+    <div class="calculator-layout">
+      <form id="calculator-form" novalidate>
+        <section class="form-card" aria-labelledby="order-heading">
+          <div class="section-heading">
+            <span class="section-number">01</span>
+            <div>
+              <h2 id="order-heading">Your order</h2>
+              <p>Start with the product and supplier price.</p>
+            </div>
+          </div>
+          <div class="field-grid">
+            <label class="field full-width" for="product-name">
+              <span>Product name <span class="optional">(optional)</span></span>
+              <input id="product-name" name="productName" type="text" maxlength="80" placeholder="e.g. Phone cases" autocomplete="off">
+            </label>
+            <label class="field" for="quantity">
+              <span>Quantity <span class="required-mark" aria-hidden="true">*</span></span>
+              <input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="100" required>
+              <small>Whole number, at least 1</small>
+            </label>
+            <label class="field" for="unit-price">
+              <span>Supplier price per item <span class="required-mark" aria-hidden="true">*</span></span>
+              <div class="input-with-select">
+                <input id="unit-price" name="unitPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="5.00" required>
+                <select id="currency" name="currency" aria-label="Supplier and freight currency">
+                  <option value="USD">USD</option>
+                  <option value="CNY">CNY</option>
+                  <option value="NGN">NGN</option>
+                </select>
+              </div>
+            </label>
+            <label class="field" for="exchange-rate">
+              <span>Exchange rate to NGN <span class="required-mark" aria-hidden="true">*</span></span>
+              <input id="exchange-rate" name="exchangeRate" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="1500" required>
+              <small id="exchange-hint">NGN value for 1 USD</small>
+            </label>
+            <label class="field" for="supplier-shipping">
+              <span>Supplier / China local shipping</span>
+              <div class="input-with-symbol">
+                <span class="input-symbol" id="supplier-currency-symbol" aria-hidden="true">$</span>
+                <input id="supplier-shipping" name="supplierShipping" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+              </div>
+              <small>To the China port or warehouse</small>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-card" aria-labelledby="freight-heading">
+          <div class="section-heading">
+            <span class="section-number">02</span>
+            <div>
+              <h2 id="freight-heading">Freight &amp; import costs</h2>
+              <p>Include the costs needed to get your goods here.</p>
+            </div>
+          </div>
+          <fieldset class="freight-choice">
+            <legend>International freight method</legend>
+            <div class="choice-row">
+              <label class="choice">
+                <input type="radio" name="freightMethod" value="sea" checked>
+                <span class="choice-content"><span class="choice-icon" aria-hidden="true">≈</span><span><strong>Sea freight</strong><small>Usually lower cost</small></span></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="freightMethod" value="air">
+                <span class="choice-content"><span class="choice-icon air-icon" aria-hidden="true">↗</span><span><strong>Air freight</strong><small>Usually faster</small></span></span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="field-grid">
+            <label class="field" for="freight-cost">
+              <span>International freight total <span class="required-mark" aria-hidden="true">*</span></span>
+              <div class="input-with-symbol">
+                <span class="input-symbol" id="freight-currency-symbol" aria-hidden="true">$</span>
+                <input id="freight-cost" name="freightCost" type="number" min="0" step="any" inputmode="decimal" placeholder="0" required>
+              </div>
+              <small>Enter a total or use the helper</small>
+            </label>
+            <div class="freight-helper">
+              <button class="helper-toggle" id="helper-toggle" type="button" aria-expanded="false" aria-controls="freight-helper-panel">
+                <span aria-hidden="true">＋</span> Calculate from a rate
+              </button>
+              <div class="helper-panel" id="freight-helper-panel" hidden>
+                <label class="field" for="freight-rate">
+                  <span>Freight rate per <span id="freight-unit-label">CBM</span></span>
+                  <input id="freight-rate" name="freightRate" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+                </label>
+                <label class="field" for="freight-amount">
+                  <span id="freight-amount-label">Volume (CBM)</span>
+                  <input id="freight-amount" name="freightAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+                </label>
+                <p class="helper-note" id="freight-helper-note">Calculated total = rate × CBM, in your selected currency.</p>
+              </div>
+            </div>
+            <label class="field" for="duty-rate">
+              <span>Customs duty rate <span class="required-mark" aria-hidden="true">*</span></span>
+              <div class="input-with-suffix">
+                <input id="duty-rate" name="dutyRate" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="20" required>
+                <span class="input-suffix">%</span>
+              </div>
+              <small>Confirm the HS code rate</small>
+            </label>
+            <label class="field" for="levy-rate">
+              <span>Other levies or taxes <span class="optional">(e.g. VAT)</span></span>
+              <div class="input-with-suffix">
+                <input id="levy-rate" name="levyRate" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="7.5">
+                <span class="input-suffix">%</span>
+              </div>
+              <small>Rate entered by you</small>
+            </label>
+            <label class="field" for="clearing-cost">
+              <span>Clearing agent / port charges</span>
+              <div class="input-with-symbol">
+                <span class="input-symbol" aria-hidden="true">₦</span>
+                <input id="clearing-cost" name="clearingCost" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+              </div>
+            </label>
+            <label class="field" for="delivery-cost">
+              <span>Local delivery within Nigeria</span>
+              <div class="input-with-symbol">
+                <span class="input-symbol" aria-hidden="true">₦</span>
+                <input id="delivery-cost" name="deliveryCost" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+              </div>
+            </label>
+            <label class="field" for="other-costs">
+              <span>Other costs</span>
+              <div class="input-with-symbol">
+                <span class="input-symbol" aria-hidden="true">₦</span>
+                <input id="other-costs" name="otherCosts" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-card" aria-labelledby="selling-heading">
+          <div class="section-heading">
+            <span class="section-number">03</span>
+            <div>
+              <h2 id="selling-heading">Your selling price</h2>
+              <p>See if the numbers make sense for your business.</p>
+            </div>
+          </div>
+          <label class="field selling-field" for="selling-price">
+            <span>Intended selling price per item (NGN) <span class="required-mark" aria-hidden="true">*</span></span>
+            <div class="input-with-symbol">
+              <span class="input-symbol" aria-hidden="true">₦</span>
+              <input id="selling-price" name="sellingPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="25,000" required>
+            </div>
+          </label>
+        </section>
+
+        <div class="form-actions">
+          <button class="button button-quiet" id="reset-button" type="reset"><span aria-hidden="true">↺</span> Reset</button>
+          <p class="save-note"><span class="save-dot" aria-hidden="true"></span> Your inputs save on this device</p>
+        </div>
+      </form>
+
+      <aside class="results-column" aria-label="Calculation results">
+        <section class="results-card" aria-labelledby="results-heading">
+          <div class="results-header">
+            <div>
+              <p class="eyebrow results-eyebrow">YOUR ESTIMATE</p>
+              <h2 id="results-heading">The bottom line</h2>
+            </div>
+            <span class="live-badge"><span aria-hidden="true"></span> LIVE</span>
+          </div>
+          <p class="result-product" id="result-product">Your product</p>
+          <div class="hero-result">
+            <span>Total landed cost</span>
+            <strong id="total-landed" aria-live="polite">—</strong>
+            <small id="order-quantity">Enter your order details to begin</small>
+          </div>
+          <div class="metric-grid">
+            <div class="metric">
+              <span>Landed cost / item</span>
+              <strong id="cost-per-item">—</strong>
+            </div>
+            <div class="metric">
+              <span>Profit / item</span>
+              <strong id="profit-per-item">—</strong>
+            </div>
+            <div class="metric">
+              <span>Profit margin</span>
+              <strong id="profit-margin">—</strong>
+            </div>
+            <div class="metric">
+              <span>Markup</span>
+              <strong id="markup">—</strong>
+            </div>
+            <div class="metric">
+              <span>Break-even price</span>
+              <strong id="break-even">—</strong>
+            </div>
+            <div class="metric">
+              <span>Total order profit</span>
+              <strong id="total-profit">—</strong>
+            </div>
+          </div>
+          <div class="profit-status" id="profit-status" role="status">Add your costs and selling price to see your estimate.</div>
+          <button class="button button-primary copy-button" id="copy-button" type="button"><span aria-hidden="true">▣</span> Copy summary</button>
+        </section>
+
+        <section class="breakdown-card" aria-labelledby="breakdown-heading">
+          <div class="breakdown-heading">
+            <div>
+              <p class="eyebrow">WHERE IT GOES</p>
+              <h2 id="breakdown-heading">Cost breakdown</h2>
+            </div>
+            <span class="breakdown-count" id="breakdown-count">0 costs</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Cost item</th><th scope="col">Amount</th><th scope="col">Share</th></tr>
+              </thead>
+              <tbody id="breakdown-body">
+                <tr class="empty-row"><td colspan="3">Your cost breakdown will appear here.</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Total landed cost</th><td id="breakdown-total">—</td><td>100%</td></tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="breakdown-note">Shares are calculated from the total landed cost.</p>
+        </section>
+
+        <div class="estimate-note"><span class="note-icon" aria-hidden="true">!</span><p>Estimates only. Duties, taxes and freight rates change. Confirm current figures with your clearing agent.</p></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="https://github.com/Maffy007" target="_blank" rel="noopener noreferrer">Built by <strong>Mynko Hub</strong>, Abuja, Nigeria <span aria-hidden="true">↗</span></a>
+    <span>Import smarter. Land with confidence.</span>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
